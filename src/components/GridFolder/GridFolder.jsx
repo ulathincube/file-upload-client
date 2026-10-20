@@ -4,7 +4,7 @@ import { Link } from "react-router";
 function GridFolder({ text }) {
   return (
     <article className={styles.wrapper}>
-      <Link className={styles.link}>
+      <Link to={`/uploads/${text}`} className={styles.link}>
         <span className={styles.box}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
