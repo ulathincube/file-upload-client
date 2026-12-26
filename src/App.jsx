@@ -25,9 +25,8 @@ const container = document.querySelector("#modal");
 
 function App() {
   const queryClient = new QueryClient();
-  const [user, setUser] = useLocalStorage("user", null);
+  const [user, setUser] = useLocalStorage("user", { name: "Admin", userId: 1 });
   const [message, setMessage] = useState("");
-
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
@@ -44,6 +43,10 @@ function App() {
     };
   }, [showModal]);
 
+  useEffect(() => {
+    window.localStorage.setItem("user", user);
+  }, [user]);
+
   const onShowModal = () => {
     setShowModal(true);
   };
@@ -56,13 +59,17 @@ function App() {
     setUser(userObject);
   };
 
+  const logoutUser = () => {
+    setUser("");
+  };
+
   const createNotificationMessage = (message) => {
     setMessage(message);
     setTimeout(() => setMessage(""), 3000);
   };
 
   return (
-    <AuthContext value={{ user, loginUser }}>
+    <AuthContext value={{ user, loginUser, logoutUser }}>
       <ModalContext value={{ showModal, onShowModal, onHideModal }}>
         <NotificationContext
           value={{

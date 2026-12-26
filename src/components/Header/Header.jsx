@@ -9,24 +9,28 @@ import useNotification from "../../hooks/useNotification";
 import Logo from "../Logo";
 
 function Header() {
-  const { user, loginUser } = useAuth();
+  const { user, logoutUser } = useAuth();
 
   const { createNotificationMessage } = useNotification();
 
-  const [, setUserStore] = useLocalStorage("user", null);
+  // const [, setUserStore] = useLocalStorage("user", null);
   const { onShowModal } = useModal();
 
   const logoutUserHandler = async () => {
     try {
+      logoutUser();
       const { data, error } = await Auth.logOutUser();
+      console.log({ data, error });
 
-      if (error) throw new Error(error);
+      if (error) {
+        console.log({ error });
+      }
 
-      loginUser(null);
-      setUserStore(null);
-      createNotificationMessage(data);
+      // loginUser(null);
+      // setUserStore(null);
+      createNotificationMessage("User logged out");
     } catch (error) {
-      createNotificationMessage(error);
+      createNotificationMessage("Error");
     }
   };
 

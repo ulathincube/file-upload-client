@@ -47,9 +47,7 @@ class Auth {
           "Content-Type": "application/json",
         },
       });
-
       if (!response.ok) throw new Error("Unable to log out user!");
-
       return await response.json();
     } catch (error) {
       if (error) throw error;
