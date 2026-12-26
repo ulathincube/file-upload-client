@@ -1,8 +1,8 @@
 import styles from "./BigContextMenu.module.css";
 
-function BigContextMenu({ onHideContextMenu }) {
+function BigContextMenu({ onHideContextMenu, ref }) {
   return (
-    <ul className={styles.wrapper}>
+    <ul ref={ref} className={styles.wrapper}>
       <li className={styles.item}>
         <button onClick={onHideContextMenu} className={styles.pick}>
           <span className={styles.box}>
