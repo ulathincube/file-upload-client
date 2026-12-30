@@ -1,5 +1,5 @@
 import styles from "./AuthLogin.module.css";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import Loading from "../Loading";
 import { useMutation } from "@tanstack/react-query";
@@ -14,6 +14,8 @@ function Auth() {
   const [showPassword, setShowPassword] = useState(false);
   const { loginUser } = useAuth();
 
+  const navigate = useNavigate();
+
   const onEmailChange = (event) => {
     setEmail(event.target.value);
   };
@@ -24,9 +26,11 @@ function Auth() {
 
   const loginMutation = useMutation({
     mutationFn: () => Authentication.loginUser(email, password),
+    retry: 1,
     onSuccess: (data) => {
       const { data: _data } = data;
       loginUser(_data);
+      navigate("/uploads");
     },
   });
 

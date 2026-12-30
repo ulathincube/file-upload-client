@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Authentication from "../../services/auth";
 import Loading from "../Loading";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function FirstGroup({ onEmailChange, onUsernameChange, username, email }) {
   return (
@@ -90,6 +90,8 @@ function AuthRegister() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isRegistered, setIsRegistered] = useState(false);
 
+  const navigate = useNavigate();
+
   const onUsernameChange = (event) => {
     setUsername(event.target.value);
   };
@@ -117,6 +119,7 @@ function AuthRegister() {
     retry: 1,
     onSuccess: () => {
       setIsRegistered(true);
+      navigate("/login");
     },
   });
 
