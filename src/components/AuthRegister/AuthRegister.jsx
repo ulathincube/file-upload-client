@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Authentication from "../../services/auth";
 import Loading from "../Loading";
+import { Link } from "react-router";
 
 function FirstGroup({ onEmailChange, onUsernameChange, username, email }) {
   return (
@@ -167,6 +168,11 @@ function AuthRegister() {
             )}
           </div>
         </form>
+        <div className={styles.aside}>
+          <Link className={styles.link} to="/login">
+            Login
+          </Link>
+        </div>
       </section>
     </main>
   );

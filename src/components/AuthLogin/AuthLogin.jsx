@@ -82,7 +82,12 @@ function Auth() {
             <button className={styles.action}>Sign In</button>
           </div>
           <aside className={styles.aside}>
-            <Link className={styles.link}>Forgot Password</Link>
+            <Link to="/forgot-password" className={styles.link}>
+              Forgot Password
+            </Link>
+            <Link to="/register" className={styles.link}>
+              Register
+            </Link>
           </aside>
         </form>
       </section>

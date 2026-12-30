@@ -1,9 +1,9 @@
-import MyFiles from "../../components/MyFiles";
+import MyFolder from "../../components/MyFolder";
 
 function Folder() {
   return (
     <>
-      <MyFiles />
+      <MyFolder />
     </>
   );
 }

@@ -45,6 +45,16 @@
   font-size: var(--font-size-large);
 }
 
+.aside {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.link {
+  font-weight: var(--font-weight-medium);
+}
+
 .field {
   padding: var(--spacing-10) var(--spacing-20);
   border: 2px solid var(--gray);
