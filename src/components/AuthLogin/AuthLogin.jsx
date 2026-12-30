@@ -76,6 +76,7 @@ function Auth() {
               placeholder="Password"
             />
             <button
+              type="button"
               onClick={() => setShowPassword(!showPassword)}
               className={styles.show}
             >
@@ -83,7 +84,9 @@ function Auth() {
             </button>
           </div>
           <div className={styles.container}>
-            <button className={styles.action}>Sign In</button>
+            <button type="submit" className={styles.action}>
+              Sign In
+            </button>
           </div>
           <aside className={styles.aside}>
             <Link to="/forgot-password" className={styles.link}>
