@@ -5,14 +5,38 @@ import FilesGrid from "../FilesGrid";
 import GridFile from "../GridFile";
 import GridFolder from "../GridFolder";
 import BigContextMenu from "../BigContextMenu";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import File from "../../services/file";
+import Loading from "../Loading";
+import Error from "../Error";
 
 function MyFiles() {
   const [showContextMenu, setShowContextMenu] = useState(false);
   const [showBigContext, setShowBigContext] = useState(false);
+  const [file, setFile] = useState("");
+  const [status, setStatus] = useState("idle");
   const inputFileRef = useRef();
   const bigContextRef = useRef();
   const showContextMenuRef = useRef();
+
+  const { isPending, isError, error, data } = useQuery({
+    queryKey: ["myFiles"],
+    queryFn: () => File.getAllFiles(),
+  });
+
+  const uploadFileMutation = useMutation({
+    mutationFn: () => File.uploadFile(file),
+    onSuccess: () => {
+      setStatus("success");
+      setFile(null);
+      setTimeout(() => {
+        setStatus("idle");
+      }, 3000);
+    },
+    onError: () => {
+      setStatus("error");
+    },
+  });
 
   useEffect(() => {
     // needs a fix.
@@ -42,11 +66,6 @@ function MyFiles() {
     };
   }, [showBigContext, showContextMenu]);
 
-  const { isPending, isError, error, data } = useQuery({
-    queryKey: ["myFiles"],
-    queryFn: () => {},
-  });
-
   const onShowContextMenu = () => {
     setShowContextMenu(true);
   };
@@ -63,6 +82,20 @@ function MyFiles() {
     setShowBigContext(false);
     inputFileRef.current.click();
   };
+
+  const onFileChange = (event) => {
+    setFile(event.target.files[0]);
+  };
+
+  const onFormSubmit = (event) => {
+    setStatus("loading");
+    event.preventDefault();
+    uploadFileMutation.mutate();
+  };
+
+  if (isPending) return <Loading title="Getting Files" />;
+
+  if (isError) return <Error error={error} />;
 
   return (
     <>
@@ -130,36 +163,44 @@ function MyFiles() {
             </div>
             <h3 className={styles.description}>Shared</h3>
           </a>
-          <input ref={inputFileRef} type="file" className={styles.file} />
-          <button onClick={onShowBigContextMenu} className={styles.group}>
-            <div className={styles.box}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={styles.icon}
-              >
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-            </div>
-            <h3 className={styles.description}>New</h3>
-          </button>
-        </aside>
-        <header className={styles.header}>
-          <h2 className={styles.title}>My Files</h2>
-        </header>
-        {(!data || data.length === 0) && (
-          <main className={styles.main}>
-            <div className={styles.container}>
-              <button onClick={onShowContextMenu} className={styles.action}>
-                <span className={styles.parent}>
+          <form
+            encType="multipart/form-data"
+            onSubmit={onFormSubmit}
+            className={styles.form}
+          >
+            <input
+              onChange={onFileChange}
+              ref={inputFileRef}
+              type="file"
+              className={styles.file}
+            />
+            <button
+              type="button"
+              onClick={onShowBigContextMenu}
+              className={styles.group}
+            >
+              <div className={styles.box}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={styles.icon}
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </div>
+              <h3 className={styles.description}>New</h3>
+            </button>
+            {file && (
+              <button className={styles.submit}>
+                <span className={styles.wrap}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -172,12 +213,57 @@ function MyFiles() {
                     strokeLinejoin="round"
                     className={styles.icon}
                   >
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
                   </svg>
                 </span>
-                <span className={styles.add}>Add</span>
+                <span className={styles.copy}>Upload</span>
               </button>
+            )}
+          </form>
+        </aside>
+        <header className={styles.header}>
+          <h2 className={styles.title}>My Files</h2>
+        </header>
+        {(!data.data || data.data.length === 0) && (
+          <main className={styles.main}>
+            <div className={styles.container}>
+              <div className={styles.holder}>
+                <button onClick={onShowContextMenu} className={styles.action}>
+                  <span className={styles.parent}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={styles.icon}
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </span>
+                  <span className={styles.add}>Add</span>
+                </button>
+                {status === "success" && (
+                  <p className={styles.lower}>File successfully uploaded</p>
+                )}
+                {status === "loading" && (
+                  <p className={styles.lower}>... Uploading ...</p>
+                )}
+                {status === "idle" && file && (
+                  <section className={styles.info}>
+                    <h4 className={styles.lower}>{file.name}</h4>
+                    <p className={styles.lower}>{file.size}</p>
+                    <p className={styles.lower}>{file.type}</p>
+                  </section>
+                )}
+              </div>
               {showContextMenu && (
                 <article ref={showContextMenuRef} className={styles.context}>
                   <button onClick={onHideContextMenu} className={styles.pick}>
@@ -272,11 +358,11 @@ function MyFiles() {
             </article>
           </main>
         )}
-        {data && data.length > 0 && (
+        {data.data && data.data.length > 0 && (
           <FilesGrid>
-            <GridFile text="Medicals" />
-            <GridFile text="Sponsorships" />
-            <GridFolder text="Games" />
+            {data.data.map((folderObject) => (
+              <GridFolder key={folderObject.id} text={folderObject.name} />
+            ))}
           </FilesGrid>
         )}
         <aside className={styles.right}>

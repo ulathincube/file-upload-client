@@ -17,7 +17,7 @@ import ModalContext from "./context/ModalContext";
 import { useState, useEffect } from "react";
 import Notification from "./components/Notification";
 import Error from "./components/Error";
-import useLocalStorage from "./hooks/useLocalStorage";
+
 import MobileMenu from "./components/MobileMenu";
 import Modal from "./components/Modal";
 
@@ -25,9 +25,20 @@ const container = document.querySelector("#modal");
 
 function App() {
   const queryClient = new QueryClient();
-  const [user, setUser] = useLocalStorage("user", { name: "Admin", userId: 1 });
+  const [user, setUser] = useState(null);
   const [message, setMessage] = useState("");
   const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+    const runEffect = () => {
+      const storedKey = window.localStorage.getItem("user");
+      if (storedKey) {
+        const parsedStoredValue = JSON.parse(storedKey);
+        setUser(parsedStoredValue);
+      }
+    };
+    runEffect();
+  }, []);
 
   useEffect(() => {
     if (showModal) {
@@ -44,7 +55,11 @@ function App() {
   }, [showModal]);
 
   useEffect(() => {
-    window.localStorage.setItem("user", user);
+    if (user) {
+      window.localStorage.setItem("user", JSON.stringify(user));
+    } else {
+      window.localStorage.removeItem("user");
+    }
   }, [user]);
 
   const onShowModal = () => {
@@ -60,7 +75,7 @@ function App() {
   };
 
   const logoutUser = () => {
-    setUser("");
+    setUser(null);
   };
 
   const createNotificationMessage = (message) => {

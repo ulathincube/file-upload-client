@@ -1,20 +1,13 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 
-function useLocalStorage(storageKey, defaultStorageValue) {
-  const [storeValue, setStoreValue] = useState(() => {
-    const isStoredKeyValue = localStorage.getItem(storageKey);
-    console.log({ isStoredKeyValue });
-
-    return isStoredKeyValue
-      ? JSON.parse(isStoredKeyValue)
-      : defaultStorageValue;
-  });
-
+function useLocalStorage(storageKey) {
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(storeValue));
-  }, [storageKey, storeValue]);
-
-  return [storeValue, setStoreValue];
+    const runEffect = () => {
+      const isStoredKey = window.localStorage.getItem(storageKey);
+      if (isStoredKey) return JSON.parse(isStoredKey);
+    };
+    runEffect();
+  }, [storageKey]);
 }
 
 export default useLocalStorage;

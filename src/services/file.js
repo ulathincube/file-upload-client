@@ -3,11 +3,13 @@ const baseUrl = `${import.meta.env.VITE_API_URL}/files`;
 
 class File {
   static async uploadFile(file) {
+    const formData = new FormData();
+    formData.append("file", file);
     try {
       const response = await fetch(baseUrl, {
         method: "POST",
         credentials: "include",
-        body: file,
+        body: formData,
       });
 
       if (!response.ok) throw new Error("Failed to upload file.");

@@ -3,35 +3,31 @@ import { Link } from "react-router";
 import Button from "../Button";
 import useAuth from "../../hooks/useAuth";
 import Auth from "../../services/auth";
-import useLocalStorage from "../../hooks/useLocalStorage";
 import useModal from "../../hooks/useModal";
 import useNotification from "../../hooks/useNotification";
 import Logo from "../Logo";
+import { useMutation } from "@tanstack/react-query";
 
 function Header() {
   const { user, logoutUser } = useAuth();
 
   const { createNotificationMessage } = useNotification();
 
+  const logoutMutation = useMutation({
+    mutationFn: () => Auth.logOutUser(),
+    onSuccess: () => {
+      logoutUser();
+    },
+    onError: (error) => {
+      createNotificationMessage(error.message);
+    },
+  });
+
   // const [, setUserStore] = useLocalStorage("user", null);
   const { onShowModal } = useModal();
 
-  const logoutUserHandler = async () => {
-    try {
-      logoutUser();
-      const { data, error } = await Auth.logOutUser();
-      console.log({ data, error });
-
-      if (error) {
-        console.log({ error });
-      }
-
-      // loginUser(null);
-      // setUserStore(null);
-      createNotificationMessage("User logged out");
-    } catch (error) {
-      createNotificationMessage("Error");
-    }
+  const logoutUserHandler = () => {
+    logoutMutation.mutate();
   };
 
   return (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Loading from "../Loading";
 import { useMutation } from "@tanstack/react-query";
 import Authentication from "../../services/auth";
+import useAuth from "../../hooks/useAuth";
 
 console.log({ Authentication });
 
@@ -11,6 +12,7 @@ function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const { loginUser } = useAuth();
 
   const onEmailChange = (event) => {
     setEmail(event.target.value);
@@ -22,6 +24,10 @@ function Auth() {
 
   const loginMutation = useMutation({
     mutationFn: () => Authentication.loginUser(email, password),
+    onSuccess: (data) => {
+      const { data: _data } = data;
+      loginUser(_data);
+    },
   });
 
   const onAuthLogin = (event) => {
