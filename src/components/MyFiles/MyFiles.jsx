@@ -9,6 +9,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import File from "../../services/file";
 import Loading from "../Loading";
 import Error from "../Error";
+import { Link } from "react-router";
 
 function MyFiles() {
   const [showContextMenu, setShowContextMenu] = useState(false);
@@ -101,7 +102,7 @@ function MyFiles() {
     <>
       <main className={styles.wrapper}>
         <aside className={styles.left}>
-          <a href="/profile" className={styles.group}>
+          <Link to="/profile" className={styles.group}>
             <div className={styles.box}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -120,8 +121,8 @@ function MyFiles() {
               </svg>
             </div>
             <h3 className={styles.description}>Profile</h3>
-          </a>
-          <a href="/my-files" className={styles.group}>
+          </Link>
+          <Link to="/my-files" className={styles.group}>
             <div className={styles.box}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -139,8 +140,8 @@ function MyFiles() {
               </svg>
             </div>
             <h3 className={styles.description}>My Files</h3>
-          </a>
-          <a href="/shared" className={styles.group}>
+          </Link>
+          <Link to="/shared" className={styles.group}>
             <div className={styles.box}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -162,7 +163,7 @@ function MyFiles() {
               </svg>
             </div>
             <h3 className={styles.description}>Shared</h3>
-          </a>
+          </Link>
           <form
             encType="multipart/form-data"
             onSubmit={onFormSubmit}

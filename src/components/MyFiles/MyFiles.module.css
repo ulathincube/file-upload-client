@@ -15,6 +15,10 @@
   padding: var(--spacing-10);
 }
 
+.header {
+  padding-left: 0;
+}
+
 .left {
   grid-area: left;
   border-right: 1px solid var(--dark-gray);
@@ -36,6 +40,8 @@
 
 .title {
   font-size: var(--font-size-large);
+  color: var(--theme-color);
+  font-weight: var(--font-weight-superbold);
 }
 
 .description {
@@ -82,6 +88,18 @@
 
   text-decoration: none;
   color: inherit;
+  transition: background-color 250ms ease-out;
+  padding: var(--spacing-5);
+  border-radius: var(--radius-5);
+}
+
+.group:hover .box,
+.group:hover .description {
+  color: var(--white);
+}
+
+.group:hover {
+  background-color: var(--theme-color);
 }
 
 .form {
@@ -199,6 +217,8 @@
 
 .heading {
   font-size: var(--font-size-medium);
+  color: var(--theme-color);
+  font-weight: var(--font-weight-bold);
 }
 
 .summary {
@@ -209,6 +229,7 @@
   display: flex;
   justify-content: space-between;
   text-align: center;
+  color: var(--theme-color);
 }
 
 .right .icon {
@@ -230,6 +251,7 @@
 .tag,
 .description {
   font-size: var(--font-size-default);
+  color: inherit;
 }
 
 .item {
