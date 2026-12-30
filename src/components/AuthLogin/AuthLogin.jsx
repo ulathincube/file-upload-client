@@ -5,14 +5,15 @@ import Loading from "../Loading";
 import { useMutation } from "@tanstack/react-query";
 import Authentication from "../../services/auth";
 import useAuth from "../../hooks/useAuth";
-
-console.log({ Authentication });
+import useNotification from "../../hooks/useNotification";
 
 function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const { loginUser } = useAuth();
+
+  const { createNotificationMessage } = useNotification();
 
   const navigate = useNavigate();
 
@@ -31,6 +32,14 @@ function Auth() {
       const { data: _data } = data;
       loginUser(_data);
       navigate("/uploads");
+    },
+    onError: (error) => {
+      console.log({
+        error,
+      });
+      createNotificationMessage(error.message);
+      setEmail("");
+      setPassword("");
     },
   });
 

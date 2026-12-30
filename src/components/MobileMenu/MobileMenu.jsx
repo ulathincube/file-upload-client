@@ -3,13 +3,29 @@ import { Link } from "react-router";
 import { createPortal } from "react-dom";
 import useModal from "../../hooks/useModal";
 const container = document.querySelector("#modal");
+import { useRef, useEffect } from "react";
 
 function MobileMenu() {
   const { onHideModal } = useModal();
+  const overlayRef = useRef();
+
+  useEffect(() => {
+    function onClickOverlay(event) {
+      if (event.target === overlayRef.current) {
+        onHideModal();
+      }
+    }
+
+    window.addEventListener("click", onClickOverlay);
+
+    return () => {
+      window.removeEventListener("click", onClickOverlay);
+    };
+  }, [onHideModal]);
 
   return createPortal(
     <main className={styles.wrapper}>
-      <div className={styles.overlay}>
+      <div ref={overlayRef} className={styles.overlay}>
         <section className={styles.modal}>
           <article className={styles.details}>
             <h3 className={styles.title}>Menu</h3>
@@ -33,22 +49,22 @@ function MobileMenu() {
           </article>
           <ul className={styles.list}>
             <li className={styles.item}>
-              <Link to="/" className={styles.link}>
+              <Link onClick={onHideModal} to="/login" className={styles.link}>
                 Login
               </Link>
             </li>
             <li className={styles.item}>
-              <Link to="/" className={styles.link}>
+              <Link onClick={onHideModal} to="/uploads" className={styles.link}>
                 Upload File
               </Link>
             </li>
             <li className={styles.item}>
-              <Link to="/" className={styles.link}>
+              <Link onClick={onHideModal} to="/" className={styles.link}>
                 Home
               </Link>
             </li>
             <li className={styles.item}>
-              <Link to="/" className={styles.link}>
+              <Link onClick={onHideModal} to="/about" className={styles.link}>
                 Learn More
               </Link>
             </li>

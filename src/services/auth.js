@@ -16,7 +16,9 @@ class Auth {
         }),
       });
 
-      return await response.json();
+      const data = await response.json();
+      if (!data.data) throw new Error(data.message);
+      return data;
     } catch (error) {
       if (error) throw error;
     }
@@ -32,7 +34,9 @@ class Auth {
         body: JSON.stringify({ name, email, password }),
       });
 
-      return await response.json();
+      const data = await response.json();
+      if (!data.data) throw new Error(data.message);
+      return data;
     } catch (error) {
       if (error) throw error;
     }

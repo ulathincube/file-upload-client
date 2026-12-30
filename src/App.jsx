@@ -80,7 +80,7 @@ function App() {
 
   const createNotificationMessage = (message) => {
     setMessage(message);
-    setTimeout(() => setMessage(""), 3000);
+    setTimeout(() => setMessage(""), 2000);
   };
 
   return (
